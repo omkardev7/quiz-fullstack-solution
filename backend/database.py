@@ -1,22 +1,30 @@
 import sqlite3
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Optional
 
 DB_PATH = "quiz.db"
 
 
 def get_connection():
-    """Create and return a database connection"""
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
 
 def init_db():
-    """Initialize database and populate with sample questions"""
     conn = get_connection()
     cursor = conn.cursor()
     
-    # Create questions table
+    # Create users table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL,
+            role TEXT NOT NULL CHECK(role IN ('taker', 'admin'))
+        )
+    """)
+    
+ 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS questions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,12 +37,33 @@ def init_db():
         )
     """)
     
-    # Check if questions already exist
+    
+    cursor.execute("SELECT COUNT(*) FROM users")
+    user_count = cursor.fetchone()[0]
+    
+    if user_count == 0:
+        default_users = [
+            ("admin", "admin123", "admin"),
+            ("taker", "taker123", "taker")
+        ]
+        
+        cursor.executemany("""
+            INSERT INTO users (username, password, role)
+            VALUES (?, ?, ?)
+        """, default_users)
+        
+        conn.commit()
+        print(f"✓ Database initialized with {len(default_users)} default users")
+        print("  - Admin: admin/admin123")
+        print("  - Taker: taker/taker123")
+    else:
+        print(f"✓ Users already exist ({user_count} users)")
+    
     cursor.execute("SELECT COUNT(*) FROM questions")
     count = cursor.fetchone()[0]
     
     if count == 0:
-        # Insert sample questions
+        
         sample_questions = [
             (
                 "What is the capital of France?",
@@ -93,18 +122,37 @@ def init_db():
             VALUES (?, ?, ?, ?, ?, ?)
         """, sample_questions)
         
-        conn.commit()
         print(f"Database initialized with {len(sample_questions)} questions")
-    else:
-        print(f"Database already contains {count} questions")
     
+    conn.commit()
     conn.close()
 
 
+def verify_user(username: str, password: str) -> Optional[Dict]:
+    
+    conn = get_connection()
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+        SELECT id, username, role
+        FROM users
+        WHERE username = ? AND password = ?
+    """, (username, password))
+    
+    row = cursor.fetchone()
+    conn.close()
+    
+    if row:
+        return {
+            "id": row["id"],
+            "username": row["username"],
+            "role": row["role"]
+        }
+    return None
+
+
 def get_questions() -> List[Dict]:
-    """
-    Fetch all questions without revealing correct answers
-    """
+    
     conn = get_connection()
     cursor = conn.cursor()
     
@@ -131,31 +179,88 @@ def get_questions() -> List[Dict]:
     return questions
 
 
-def get_correct_answers() -> Dict[int, int]:
-    """
-    Fetch correct answers for all questions
-    Returns a dictionary mapping question_id to correct_option
-    """
+def get_questions_with_answers() -> List[Dict]:
+   
     conn = get_connection()
     cursor = conn.cursor()
     
-    cursor.execute("SELECT id, correct_option FROM questions")
+    cursor.execute("""
+        SELECT id, question_text, option1, option2, option3, option4, correct_option
+        FROM questions
+        ORDER BY id
+    """)
+    
     rows = cursor.fetchall()
     conn.close()
     
-    return {row["id"]: row["correct_option"] for row in rows}
+    questions = []
+    for row in rows:
+        questions.append({
+            "id": row["id"],
+            "question_text": row["question_text"],
+            "option1": row["option1"],
+            "option2": row["option2"],
+            "option3": row["option3"],
+            "option4": row["option4"],
+            "correct_option": row["correct_option"]
+        })
+    
+    return questions
+
+
+def add_question(question_text: str, option1: str, option2: str, option3: str, 
+                option4: str, correct_option: int) -> int:
+    
+    conn = get_connection()
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+        INSERT INTO questions (question_text, option1, option2, option3, option4, correct_option)
+        VALUES (?, ?, ?, ?, ?, ?)
+    """, (question_text, option1, option2, option3, option4, correct_option))
+    
+    question_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    
+    return question_id
+
+
+def update_question(question_id: int, question_text: str, option1: str, option2: str, 
+                   option3: str, option4: str, correct_option: int) -> bool:
+    
+    conn = get_connection()
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+        UPDATE questions
+        SET question_text = ?, option1 = ?, option2 = ?, option3 = ?, option4 = ?, correct_option = ?
+        WHERE id = ?
+    """, (question_text, option1, option2, option3, option4, correct_option, question_id))
+    
+    updated = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    
+    return updated
+
+
+def delete_question(question_id: int) -> bool:
+    
+    conn = get_connection()
+    cursor = conn.cursor()
+    
+    cursor.execute("DELETE FROM questions WHERE id = ?", (question_id,))
+    
+    deleted = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    
+    return deleted
 
 
 def calculate_score(user_answers: Dict[int, int]) -> Tuple[int, int, List[Dict]]:
-    """
-    Calculate user's score based on their answers
     
-    Args:
-        user_answers: Dictionary mapping question_id to selected_option
-    
-    Returns:
-        Tuple of (score, total_questions, details_list)
-    """
     conn = get_connection()
     cursor = conn.cursor()
     
@@ -198,9 +303,9 @@ def calculate_score(user_answers: Dict[int, int]) -> Tuple[int, int, List[Dict]]
 
 
 def clear_db():
-    """Clear all questions from database (useful for testing)"""
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("DELETE FROM questions")
+    cursor.execute("DELETE FROM users")
     conn.commit()
     conn.close()

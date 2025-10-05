@@ -16,7 +16,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 800px;
+    max-width: 900px;
     position: relative;
 }
 
@@ -68,19 +68,214 @@ h2 {
     margin-bottom: 30px;
 }
 
-.info-box {
+/* Login Styles */
+.login-form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+textarea.form-input {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    min-height: 20px;
+}
+
+.demo-credentials {
+    margin-top: 30px;
+    padding: 20px;
     background: #f8f9fa;
     border-radius: 10px;
-    padding: 20px;
+    font-size: 0.9em;
+}
+
+.demo-credentials p {
+    margin: 8px 0;
+    color: #555;
+}
+
+.demo-credentials code {
+    background: #e9ecef;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+}
+
+/* User Info Header */
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    color: white;
+    font-weight: 600;
+}
+
+/* Admin Dashboard */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.admin-header h2 {
+    margin: 0;
+    font-size: 1.3em;
+    color: white;
+}
+
+.admin-actions {
+    margin-bottom: 30px;
+    text-align: right;
+}
+
+.question-form {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
     margin-bottom: 30px;
 }
 
-.info-box p {
-    color: #555;
-    margin: 10px 0;
-    font-size: 1em;
+.question-form h3 {
+    color: #333;
+    margin-bottom: 20px;
 }
 
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.form-actions .btn {
+    flex: 1;
+}
+
+.questions-list {
+    margin-top: 30px;
+}
+
+.questions-list h3 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.admin-question-card {
+    background: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.question-header {
+    font-size: 1.1em;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.question-options {
+    margin: 15px 0;
+}
+
+.option-item {
+    padding: 10px 15px;
+    margin: 8px 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: #555;
+}
+
+.option-item.correct-option {
+    background: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+    font-weight: 600;
+}
+
+.question-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-small {
+    padding: 8px 15px;
+    font-size: 0.9em;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.btn-edit {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #138496;
+    transform: translateY(-2px);
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+.no-questions {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-size: 1.1em;
+}
+
+/* Buttons */
 .btn {
     padding: 15px 30px;
     font-size: 1em;
@@ -130,6 +325,21 @@ h2 {
     transform: translateY(-2px);
 }
 
+/* Info Box */
+.info-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.info-box p {
+    color: #555;
+    margin: 10px 0;
+    font-size: 1em;
+}
+
+/* Quiz Header */
 .quiz-header {
     margin-bottom: 20px;
 }
@@ -166,6 +376,7 @@ h2 {
     font-size: 0.9em;
 }
 
+/* Options */
 .options-container {
     margin-bottom: 30px;
 }
@@ -204,6 +415,7 @@ h2 {
     flex: 1;
 }
 
+/* Navigation */
 .navigation-buttons {
     display: flex;
     gap: 15px;
@@ -213,6 +425,7 @@ h2 {
     flex: 1;
 }
 
+/* Results */
 .score-display {
     text-align: center;
     margin-bottom: 40px;
@@ -292,6 +505,16 @@ h2 {
     color: #dc3545;
 }
 
+.result-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.result-actions .btn {
+    flex: 1;
+}
+
+/* Loading */
 .loading {
     position: fixed;
     top: 0;
@@ -326,6 +549,7 @@ h2 {
     font-size: 1.2em;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
     .card {
         padding: 20px;
@@ -350,5 +574,24 @@ h2 {
 
     .navigation-buttons {
         flex-direction: column;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .question-actions {
+        flex-direction: column;
+    }
+
+    .user-info,
+    .admin-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
     }
 }

@@ -8,8 +8,110 @@
 </head>
 <body>
     <div class="container">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="card">
+                <h1>🔐 Quiz Application</h1>
+                <p class="subtitle">Login to continue</p>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-input" placeholder="Enter username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="Enter password">
+                    </div>
+                    
+                    <div id="login-error" class="error-message"></div>
+                    
+                    <button id="login-btn" class="btn btn-primary">Login</button>
+                    
+                    <div class="demo-credentials">
+                        <p><strong>Demo Accounts:</strong></p>
+                        <p>Quiz Taker: username: <code>taker</code>, password: <code>taker123</code></p>
+                        <p>Administrator: username: <code>admin</code>, password: <code>admin123</code></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-screen" class="screen">
+            <div class="admin-header">
+                <h2>👤 <span id="admin-username"></span> (Administrator)</h2>
+                <button id="admin-logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+            
+            <div class="card">
+                <h1>📝 Question Management</h1>
+                
+                <div class="admin-actions">
+                    <button id="show-add-form-btn" class="btn btn-primary">+ Add New Question</button>
+                </div>
+                
+                <!-- Add/Edit Question Form -->
+                <div id="question-form" class="question-form" style="display: none;">
+                    <h3 id="form-title">Add New Question</h3>
+                    <input type="hidden" id="edit-question-id">
+                    
+                    <div class="form-group">
+                        <label>Question Text</label>
+                        <textarea id="form-question-text" class="form-input" rows="3" placeholder="Enter question"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Option 1</label>
+                        <input type="text" id="form-option1" class="form-input" placeholder="Option 1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Option 2</label>
+                        <input type="text" id="form-option2" class="form-input" placeholder="Option 2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Option 3</label>
+                        <input type="text" id="form-option3" class="form-input" placeholder="Option 3">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Option 4</label>
+                        <input type="text" id="form-option4" class="form-input" placeholder="Option 4">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Correct Option (1-4)</label>
+                        <select id="form-correct-option" class="form-input">
+                            <option value="1">Option 1</option>
+                            <option value="2">Option 2</option>
+                            <option value="3">Option 3</option>
+                            <option value="4">Option 4</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button id="save-question-btn" class="btn btn-success">Save Question</button>
+                        <button id="cancel-form-btn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+                
+                <!-- Questions List -->
+                <div id="questions-list" class="questions-list">
+                    <!-- Questions will be loaded here -->
+                </div>
+            </div>
+        </div>
+
         <!-- Start Screen -->
-        <div id="start-screen" class="screen active">
+        <div id="start-screen" class="screen">
+            <div class="user-info">
+                <span>👤 <span id="user-username"></span></span>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+            
             <div class="card">
                 <h1>📝 Online Quiz</h1>
                 <p class="subtitle">Test your knowledge with our interactive quiz!</p>
@@ -33,14 +135,14 @@
                     <span id="timer" class="timer">⏱️ 00:00</span>
                 </div>
             </div>
-
+            
             <div class="card">
                 <h2 id="question-text">Question text goes here?</h2>
                 
                 <div id="options-container" class="options-container">
                     <!-- Options will be dynamically inserted -->
                 </div>
-
+                
                 <div class="navigation-buttons">
                     <button id="prev-btn" class="btn btn-secondary" disabled>← Previous</button>
                     <button id="next-btn" class="btn btn-primary">Next →</button>
@@ -61,12 +163,15 @@
                     <p class="score-text">You scored <strong id="score-value">0</strong> out of <strong id="total-questions">0</strong></p>
                     <p class="time-taken">Time taken: <span id="time-taken">00:00</span></p>
                 </div>
-
+                
                 <div id="detailed-results" class="detailed-results">
                     <!-- Detailed results will be inserted here -->
                 </div>
-
-                <button id="restart-btn" class="btn btn-primary">Take Quiz Again</button>
+                
+                <div class="result-actions">
+                    <button id="restart-btn" class="btn btn-primary">Take Quiz Again</button>
+                    <button id="back-to-start-btn" class="btn btn-secondary">Back to Start</button>
+                </div>
             </div>
         </div>
 
