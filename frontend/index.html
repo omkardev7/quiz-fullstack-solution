@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="card">
+                <h1>📝 Online Quiz</h1>
+                <p class="subtitle">Test your knowledge with our interactive quiz!</p>
+                <div class="info-box">
+                    <p>⏱️ Timer enabled</p>
+                    <p>📊 Get instant results</p>
+                    <p>✅ See detailed feedback</p>
+                </div>
+                <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="quiz-info">
+                    <span id="question-counter">Question 1 of 10</span>
+                    <span id="timer" class="timer">⏱️ 00:00</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 id="question-text">Question text goes here?</h2>
+                
+                <div id="options-container" class="options-container">
+                    <!-- Options will be dynamically inserted -->
+                </div>
+
+                <div class="navigation-buttons">
+                    <button id="prev-btn" class="btn btn-secondary" disabled>← Previous</button>
+                    <button id="next-btn" class="btn btn-primary">Next →</button>
+                    <button id="submit-btn" class="btn btn-success" style="display: none;">Submit Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="card">
+                <h1>🎉 Quiz Complete!</h1>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="score-percentage">0%</span>
+                    </div>
+                    <p class="score-text">You scored <strong id="score-value">0</strong> out of <strong id="total-questions">0</strong></p>
+                    <p class="time-taken">Time taken: <span id="time-taken">00:00</span></p>
+                </div>
+
+                <div id="detailed-results" class="detailed-results">
+                    <!-- Detailed results will be inserted here -->
+                </div>
+
+                <button id="restart-btn" class="btn btn-primary">Take Quiz Again</button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
