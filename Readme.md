@@ -19,8 +19,7 @@ A full-stack web application for creating and taking quizzes with role-based acc
 ### ⚡ Admin Dashboard
 <img width="1918" height="1016" alt="image" src="https://github.com/user-attachments/assets/e9681690-0b21-41e0-ae60-2d5a5dd63e26" />
 
-
-
+---
 ## 📂 Project Structure
 
 ```
@@ -43,7 +42,7 @@ quiz-application/
 └── README.md                  # Project documentation
 
 ```
-
+---
 ## ⚡ Installation & Setup
 
 ### 1️⃣ Clone Repository
@@ -78,3 +77,70 @@ API will be available at: http://127.0.0.1:8000
 Open frontend/index.html in a browser (or serve via VSCode Live Server).
 
 It will be available at: http://127.0.0.1:8000/static/index.html
+
+### ✅ Running Tests
+```
+pytest backend/test_quiz.py -v
+```
+
+---
+
+## 🛠 Tech Stack
+
+**Backend**
+- [FastAPI](https://fastapi.tiangolo.com/) – Python web framework for REST APIs
+- [SQLite](https://www.sqlite.org/) – Lightweight relational database
+- [Pytest](https://docs.pytest.org/) – Testing framework
+
+**Frontend**
+- HTML5 – Markup structure
+- CSS3 – Responsive UI with modern styles
+- JavaScript (Vanilla) – Frontend logic, API integration, quiz flow
+
+**Other Tools**
+- [Git](https://git-scm.com/) – Version control
+- [VS Code](https://code.visualstudio.com/) – Development environment
+
+---
+
+
+## 📡 API Endpoints
+
+### 🔐 Authentication
+| Method | Endpoint       | Description |
+|--------|---------------|-------------|
+| POST   | `/api/login`  | User login  |
+
+---
+
+### 🎓 Quiz Taker APIs
+| Method | Endpoint        | Description                          |
+|--------|----------------|--------------------------------------|
+| GET    | `/api/questions` | Get all questions (without answers) |
+| POST   | `/api/submit`    | Submit quiz answers                 |
+
+---
+
+### 🛠 Administrator APIs
+| Method | Endpoint                     | Description                |
+|--------|-----------------------------|----------------------------|
+| GET    | `/api/admin/questions`       | Get all questions with answers |
+| POST   | `/api/admin/questions`       | Create new question        |
+| PUT    | `/api/admin/questions/{id}`  | Update question            |
+| DELETE | `/api/admin/questions/{id}`  | Delete question            |
+
+---
+
+### 🧰 Utility
+| Method | Endpoint      | Description   |
+|--------|--------------|---------------|
+| GET    | `/api/health` | Health check |
+
+
+---
+
+## 👤 Default Users
+
+1. Admin → admin / admin123
+
+2. Quiz Taker → taker / taker123
